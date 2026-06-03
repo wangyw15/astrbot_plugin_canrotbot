@@ -1,0 +1,10 @@
+{
+  "lofter_cookie": {
+    "description": "Lofter Cookie",
+    "type": "text",
+    "hint": "JSON格式的Lofter Cookie，用于鉴权",
+    "default": "",
+    "editor_mode": true,
+    "editor_language": "json"
+  }
+}

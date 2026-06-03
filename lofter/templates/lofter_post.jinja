@@ -1,0 +1,11 @@
+{{ post.title }} - {{ post.creator }}
+
+{{ post.text | trim }}
+
+{% if post.tags %}标签: {% for tag in post.tags %}{{ tag }}{% if not loop.last %}, {% endif %}{% endfor %}
+{% endif %}{% if post.comments >= 0 %}评论: {{ post.comments }} {% endif %}{% if post.popularity >= 0 %}热度: {{ post.popularity }}{% endif %}
+{% if post.images %}
+图片:
+{% for img in post.images %}{{ img }}
+{% endfor %}
+{% endif %}
