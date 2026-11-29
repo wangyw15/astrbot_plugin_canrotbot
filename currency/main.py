@@ -87,7 +87,7 @@ class CurrencyPlugin(Star):
             if currency_from.lower() not in ["rmb", "cny"]:
                 action_buttons.append(
                     Comp.Button(
-                        id="currency:query_currency",
+                        id="currency:query_currency_from",
                         label=f"{name_from}详细汇率",
                         action=Comp.Button.CallbackAction(
                             data={"currency": currency_from.lower()}
@@ -97,8 +97,8 @@ class CurrencyPlugin(Star):
             if currency_to.lower() not in ["rmb", "cny"]:
                 action_buttons.append(
                     Comp.Button(
-                        id="currency:query_currency",
-                        label=f"{name_from}详细汇率",
+                        id="currency:query_currency_to",
+                        label=f"{name_to}详细汇率",
                         action=Comp.Button.CallbackAction(
                             data={"currency": currency_to.lower()}
                         ),
@@ -127,7 +127,8 @@ class CurrencyPlugin(Star):
         if match[1]:
             return event.plain_result("未找到货币: " + " ".join(currency_not_found))
 
-    @filter.button_action("currency:query_currency")
+    @filter.button_action("currency:query_currency_from")
+    @filter.button_action("currency:query_currency_to")
     async def action_query_currency(self, event: AstrMessageEvent):
         interaction = event.get_button_interaction()
         if interaction is None or interaction.data is None:
