@@ -112,7 +112,6 @@ class CurrencyPlugin(Star):
                     ),
                     Comp.ActionRow(
                         buttons=action_buttons,
-                        action_timeout=60,
                     ),
                 ]
             )
