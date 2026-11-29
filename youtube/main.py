@@ -29,11 +29,7 @@ class YouTubePlugin(Star):
         return event.chain_result(
             [
                 Comp.Image.fromURL(self.youtube.get_video_thumbnail_url(data)),
-                Comp.Plain(
-                    self.youtube.generate_video_text(
-                        data, event.get_platform_name() != "qq_official"
-                    )
-                ),
+                Comp.Plain(self.youtube.generate_video_text(data)),
             ]
         )
 

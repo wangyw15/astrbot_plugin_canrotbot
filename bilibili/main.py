@@ -38,11 +38,7 @@ class BilibiliPlugin(Star):
         return event.chain_result(
             [
                 Comp.Image.fromURL(data["pic"]),
-                Comp.Plain(
-                    self.bilibili.generate_video_text(
-                        data, event.get_platform_name() != "qq_official"
-                    )
-                ),
+                Comp.Plain(self.bilibili.generate_video_text(data)),
             ]
         )
 
@@ -53,11 +49,7 @@ class BilibiliPlugin(Star):
             return
 
         data = await self.bilibili.get_projects()
-        return event.plain_result(
-            self.bilibili.generate_project_text(
-                data, event.get_platform_name() != "qq_official"
-            )
-        )
+        return event.plain_result(self.bilibili.generate_project_text(data))
 
     @filter.llm_tool("bilibili_get_video_data")
     async def bilibili_get_video_data_tool(self, event: AstrMessageEvent, vid: str):

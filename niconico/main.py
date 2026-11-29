@@ -28,11 +28,7 @@ class NiconicoPlugin(Star):
             return event.chain_result(
                 [
                     Comp.Image.fromURL(data["video"]["thumbnail"]["nHdUrl"]),
-                    Comp.Plain(
-                        self.niconico.generate_video_text(
-                            data, event.get_platform_name() != "qq_official"
-                        )
-                    ),
+                    Comp.Plain(self.niconico.generate_video_text(data)),
                 ]
             )
         except HTTPStatusError:

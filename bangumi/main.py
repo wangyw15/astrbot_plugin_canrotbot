@@ -37,11 +37,7 @@ class BangumiPlugin(Star):
         return event.chain_result(
             [
                 Comp.Image.fromURL(data["images"]["large"]),
-                Comp.Plain(
-                    BangumiMessage.search(
-                        data, with_url=event.get_platform_name() != "qq_official"
-                    )
-                ),
+                Comp.Plain(BangumiMessage.search(data)),
             ]
         )
 

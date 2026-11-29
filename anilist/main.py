@@ -30,11 +30,7 @@ class AniListPlugin(Star):
         return event.chain_result(
             [
                 Comp.Image.fromURL(data["coverImage"]["large"]),
-                Comp.Plain(
-                    AniListMessage.anilist_search(
-                        data, with_url=event.get_platform_name() != "qq_official"
-                    )
-                ),
+                Comp.Plain(AniListMessage.anilist_search(data)),
             ]
         )
 

@@ -106,7 +106,6 @@ class WebhookPushAdapter(Platform):
                 "json": json_data,
                 "text": text_data,
             },
-            with_url=True,  # [TODO] 根据平台判断是否能够发送链接
         )
 
         await send_message(umo, MessageChain().message(content))

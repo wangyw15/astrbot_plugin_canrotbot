@@ -34,9 +34,6 @@ class LofterPlugin(Star):
         except Exception:
             return
 
-        is_qq = event.get_platform_name() == "qq_official"
-        is_markdown = is_qq
-        text = self.lofter.render_post(post, markdown=is_markdown)
-        if not is_qq:
-            text += "\n链接: " + url
+        text = self.lofter.render_post(post)
+        text += "\n链接: " + url
         return event.plain_result(text)

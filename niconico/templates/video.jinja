@@ -10,7 +10,5 @@ UP主:
 时长: {{ data.video.duration // 60 }}:{{ "%02d" % (data.video.duration % 60) }}
 简介:
 {{ clean_description(data.video.shortDescription) }}
-{% if with_url %}
 视频链接:
 https://www.nicovideo.jp/watch/{{ data.watchId }}
-{% endif %}

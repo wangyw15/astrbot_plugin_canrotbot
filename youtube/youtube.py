@@ -48,7 +48,7 @@ class YouTube:
                 url = v["url"]
         return url
 
-    def generate_video_text(self, data: dict, with_url: bool = True) -> str:
+    def generate_video_text(self, data: dict) -> str:
         def convert_time(time: str) -> str:
             date = datetime.strptime(time, "%Y-%m-%dT%H:%M:%SZ").replace(
                 tzinfo=timezone.utc
@@ -67,7 +67,6 @@ class YouTube:
         )
         return template.render(
             data=data,
-            with_url=with_url,
             convert_time=convert_time,
             clean_description=clean_description,
         )

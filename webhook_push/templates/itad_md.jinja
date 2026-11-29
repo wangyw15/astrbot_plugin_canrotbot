@@ -26,9 +26,7 @@ pong
 | 现价 | {{ deal.price.amount }} {{ deal.price.currency }} |
 | 折扣 | 🎯 **{{ deal.cut }}%** |
 | 商店史低 | {{ deal.storeLow.amount }} {{ deal.storeLow.currency }} |
-{%- if with_url -%}
 | 购买链接 | [🔗 点击购买]({{ deal.url }}) |
-{%- endif -%}
 
 {%- endif -%}
 {%- endfor -%}

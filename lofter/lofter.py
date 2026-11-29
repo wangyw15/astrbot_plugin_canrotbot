@@ -97,7 +97,7 @@ class Lofter:
         return post
 
     @classmethod
-    def render_post(cls, post: LofterPost, markdown: bool = False) -> str:
+    def render_post(cls, post: LofterPost, markdown: bool = True) -> str:
         """将 LofterPost 渲染为文本
 
         Args:

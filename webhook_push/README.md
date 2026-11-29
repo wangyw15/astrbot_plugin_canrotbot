@@ -57,7 +57,6 @@ data/plugin_data/webhook_push/templates/
 | `body.form` | dict | POST 表单数据 | `{{ body.form.message }}` |
 | `body.json` | dict | JSON 请求体 | `{{ body.json.content }}` |
 | `body.text` | str | 纯文本请求体 | `{{ body.text }}` |
-| `with_url` | bool | 是否发送链接 | - |
 
 ### 模板示例
 

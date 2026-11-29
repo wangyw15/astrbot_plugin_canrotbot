@@ -10,9 +10,7 @@ class AniListMessage:
     JINJA_ENV = Environment(loader=FileSystemLoader(TEMPLATE_DIR))
 
     @classmethod
-    def anilist_search(
-        cls, data: dict[str, Any], markdown: bool = False, with_url: bool = True
-    ) -> str:
+    def anilist_search(cls, data: dict[str, Any], markdown: bool = True) -> str:
         """生成 AniList 搜索结果消息
 
         Args:
@@ -26,4 +24,4 @@ class AniListMessage:
             "anilist_search_md.jinja" if markdown else "anilist_search.jinja"
         )
         template = cls.JINJA_ENV.get_template(template_name)
-        return template.render(data=data, with_url=with_url)
+        return template.render(data=data)

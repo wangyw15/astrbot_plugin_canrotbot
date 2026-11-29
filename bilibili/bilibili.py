@@ -74,7 +74,7 @@ class Bilibili:
             return result
         return []
 
-    def generate_video_text(self, data: dict, with_url: bool = True) -> str:
+    def generate_video_text(self, data: dict) -> str:
         def timestamp_to_str(timestamp: str) -> str:
             return datetime.fromtimestamp(float(timestamp)).strftime(
                 "%Y年%m月%d日 %H:%M:%S"
@@ -91,16 +91,12 @@ class Bilibili:
         )
         return template.render(
             data=data,
-            with_url=with_url,
             timestamp_to_str=timestamp_to_str,
             clean_description=clean_description,
         )
 
-    def generate_project_text(self, projects: list[dict], with_url: bool = True) -> str:
+    def generate_project_text(self, projects: list[dict]) -> str:
         template: Template = Template(
             (self.asset_path / "project.jinja").read_text("utf-8")
         )
-        return template.render(
-            data=projects,
-            with_url=with_url,
-        )
+        return template.render(data=projects)

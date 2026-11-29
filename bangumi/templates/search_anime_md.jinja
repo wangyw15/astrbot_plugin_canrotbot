@@ -10,6 +10,6 @@
 
 **标签**: {% for tag in data.tags %}{{ tag.name }}{% if not loop.last %}, {% endif %}{% endfor %}
 
-{% if with_url %}链接: [{{ data.name_cn }}](https://bgm.tv/subject/{{ data.id }}){% endif %}
+链接: [{{ data.name_cn }}](https://bgm.tv/subject/{{ data.id }})
 
 **简介**: {{ data.summary }}

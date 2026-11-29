@@ -36,7 +36,7 @@ class Niconico:
 
         return data["data"]["items"][0]
 
-    def generate_video_text(self, data: dict[str, Any], with_url: bool = True) -> str:
+    def generate_video_text(self, data: dict[str, Any]) -> str:
         def to_local_time(time: str) -> str:
             return (
                 datetime.fromisoformat(time)
@@ -55,7 +55,6 @@ class Niconico:
         )
         return template.render(
             data=data,
-            with_url=with_url,
             to_local_time=to_local_time,
             clean_description=clean_description,
         )

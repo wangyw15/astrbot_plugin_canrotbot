@@ -43,6 +43,7 @@ yarn.lock
 # AstrBot specific
 .astrbot
 astrbot.lock
+builtin_commands_extension
 
 # Other
 chroma
