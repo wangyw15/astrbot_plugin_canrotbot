@@ -100,7 +100,7 @@ class WebhookPushAdapter(Platform):
 
         content = template.render(
             args=request.args,
-            headers=dict(request.headers.items()),
+            headers={k.lower(): v for k, v in request.headers.items()},
             body={
                 "form": form_data,
                 "json": json_data,

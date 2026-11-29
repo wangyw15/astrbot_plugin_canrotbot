@@ -1,6 +1,6 @@
-{%- if headers["ITAD-Event"] == "ping" -%}
+{%- if headers["itad-hook-event"] == "ping" -%}
 pong
-{%- elif headers["ITAD-Event"] == "notification-waitlist" -%}
+{%- elif headers["itad-hook-event"] == "notification-waitlist" -%}
 {%- for game in body.json -%}
 ## 🎮 {{ game.title }}
 
