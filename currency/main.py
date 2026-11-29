@@ -1,7 +1,8 @@
 import json
 import re
-from typing import Literal
+from typing import cast
 
+from astrbot.api import message_components as Comp
 from astrbot.api.event import AstrMessageEvent, filter
 from astrbot.api.star import Context, Star
 from astrbot.core import astrbot_config
@@ -28,11 +29,9 @@ class CurrencyPlugin(Star):
     @filter.llm_tool("query_currency")
     async def query_currency_tool(self, event: AstrMessageEvent, currency: str):
         """查询指定货币对人民币的汇率。currency 参数可以是货币的中文名称（如 日元、美元）或英文代码（如 JPY、USD）。"""
-        return await self._query_currency(currency, "markdown")
+        return await self._query_currency(currency, True)
 
-    async def _query_currency(
-        self, currency: str, format: Literal["plain", "markdown"] = "plain"
-    ) -> str:
+    async def _query_currency(self, currency: str, markdown: bool = True) -> str:
         currencies = await self.currency.fetch()
 
         for item in currencies:
@@ -40,7 +39,7 @@ class CurrencyPlugin(Star):
                 currency.lower() == item["currencyENName"].lower()
                 or currency == item["currencyCHName"]
             ):
-                return self.currency.generate_info(item, format)
+                return self.currency.generate_info(item, markdown)
 
         return f"未找到货币: {currency}"
 
@@ -84,8 +83,38 @@ class CurrencyPlugin(Star):
 
         # 计算结果
         if price_from and price_to:
-            return event.plain_result(
-                f"{amount:.4f}{name_from}={amount * price_from / price_to:.4f}{name_to}"
+            action_buttons: list[Comp.Button] = []
+            if currency_from.lower() not in ["rmb", "cny"]:
+                action_buttons.append(
+                    Comp.Button(
+                        id="currency:query_currency",
+                        label=f"{name_from}详细汇率",
+                        action=Comp.Button.CallbackAction(
+                            data={"currency": currency_from.lower()}
+                        ),
+                    )
+                )
+            if currency_to.lower() not in ["rmb", "cny"]:
+                action_buttons.append(
+                    Comp.Button(
+                        id="currency:query_currency",
+                        label=f"{name_from}详细汇率",
+                        action=Comp.Button.CallbackAction(
+                            data={"currency": currency_to.lower()}
+                        ),
+                    )
+                )
+
+            return event.chain_result(
+                [
+                    Comp.Plain(
+                        f"{amount:.4f}{name_from}={amount * price_from / price_to:.4f}{name_to}"
+                    ),
+                    Comp.ActionRow(
+                        buttons=action_buttons,
+                        action_timeout=60,
+                    ),
+                ]
             )
 
         # 错误处理
@@ -98,3 +127,16 @@ class CurrencyPlugin(Star):
         # 只在提供数字时提示错误
         if match[1]:
             return event.plain_result("未找到货币: " + " ".join(currency_not_found))
+
+    @filter.button_action("currency:query_currency")
+    async def action_query_currency(self, event: AstrMessageEvent):
+        interaction = event.get_button_interaction()
+        if interaction is None or interaction.data is None:
+            return
+
+        currency = cast(dict[str, str], interaction.data).get("currency", "")
+        if not currency:
+            return
+
+        result = await self._query_currency(currency)
+        yield event.plain_result(result)

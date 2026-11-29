@@ -1,8 +1,8 @@
 from pathlib import Path
-from typing import Literal, TypedDict
+from typing import TypedDict
 
 from httpx import AsyncClient
-from jinja2 import Environment, FileSystemLoader, Template
+from jinja2 import Environment, FileSystemLoader
 
 
 class CurrencyData(TypedDict):
@@ -31,21 +31,10 @@ class Currency:
         self.template_path = Path(__file__).parent / "templates"
         self.jinja_env = Environment(loader=FileSystemLoader([self.template_path]))
 
-    def generate_info(
-        self,
-        currency_data: CurrencyData,
-        format: Literal["plain", "markdown"] = "plain",
-    ) -> str:
-        template: Template | None = None
-
-        if format == "plain":
-            template = self.jinja_env.get_template("plain.jinja")
-        elif format == "markdown":
-            template = self.jinja_env.get_template("markdown.jinja")
-
-        if template is None:
-            raise ValueError(f"Template not found: {format}")
-
+    def generate_info(self, currency_data: CurrencyData, markdown: bool = True) -> str:
+        template = self.jinja_env.get_template(
+            "markdown.jinja" if markdown else "plain.jinja"
+        )
         return template.render(currency=currency_data)
 
     async def fetch(self) -> list[CurrencyData]:
