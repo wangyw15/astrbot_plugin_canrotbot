@@ -16,7 +16,7 @@ class BilibiliPlugin(Star):
 
     @filter.event_message_type(filter.EventMessageType.ALL)
     async def bilibili_link(self, event: AstrMessageEvent):
-        """监听b站完整链接和短链接，例如https://www.bilibili.com/video/BV14iZ3YcEZw/ 或 https://b23.tv/xxxxxxx"""
+        """监听b站完整链接和短链接，例如https://www.bilibili.com/video/BV14iZ3YcEZw/ 或 https://b23.tv/xxxxxxx 或 https://bili2233.cn/xxxxxxx"""
         vid = None
 
         # 匹配短链接
@@ -69,7 +69,7 @@ class BilibiliPlugin(Star):
         self, event: AstrMessageEvent, url: str
     ):
         """
-        若链接为的域名b23.tv，并且路径不是av或bv开头，这个链接就是Bilibili的短链接。
+        若链接为的域名b23.tv或bili2233.cn，并且路径不是av或bv开头，这个链接就是Bilibili的短链接。
         这个工具能够从短链接获取bv号。
 
         Args:

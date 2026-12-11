@@ -15,9 +15,9 @@ class Bilibili:
         }
 
         self.vid_pattern = re.compile(
-            r"(?:https?:\/\/)?(?:(?:www\.)?bilibili.com\/video|b23\.tv)\/((?:[AaBb][Vv])[0-9A-Za-z]+)"
+            r"(?:https?:\/\/)?(?:(?:www\.)?bilibili.com\/video|(?:b23\.tv|bili2233\.cn))\/((?:[AaBb][Vv])[0-9A-Za-z]+)"
         )
-        self.short_link_pattern = re.compile(r"https:\/\/b23.tv\/(?!BV)[0-9A-Za-z]{7}")
+        self.short_link_pattern = re.compile(r"https:\/\/(?:b23\.tv|bili2233\.cn)\/(?!BV)[0-9A-Za-z]{7}")
 
         self.projects_url = "https://show.bilibili.com/api/ticket/project/listV3?page={page}&pagesize=20&platform=web&area={area}&p_type={project_type}&style=1"
 
